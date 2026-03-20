@@ -13,6 +13,11 @@ spring:
         endpoint: oss-cn-hangzhou.aliyuncs.com
       access-key: LTAI5tL3oVCYLn4EvdjtYvxs
       secret-key: ns61VRwdwYf8spqpdlUuzwG1iUq6H5
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+  application:
+    name: furniture-living-commodity
 mybatis-plus:
   type-aliases-package: com.lk.furniture_living.commodity.entity
   configuration:

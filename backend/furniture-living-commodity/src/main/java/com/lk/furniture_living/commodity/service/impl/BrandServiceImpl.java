@@ -23,6 +23,7 @@ public class BrandServiceImpl extends ServiceImpl<BrandDao, BrandEntity> impleme
         // 增加查询条件
         QueryWrapper queryWrapper = new QueryWrapper<>();
         queryWrapper.like("name", params.get("key"));
+        queryWrapper.orderByAsc("sort");
         IPage<BrandEntity> page = this.page(
                 new Query<BrandEntity>().getPage(params),
 //                new QueryWrapper<BrandEntity>()
