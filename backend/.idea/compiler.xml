@@ -10,6 +10,7 @@
         <module name="furniture-living-commodity" />
         <module name="renren-fast" />
         <module name="furniture-living-common" />
+        <module name="furniture-service" />
         <module name="renren-generator" />
       </profile>
     </annotationProcessing>
@@ -23,6 +24,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="furniture-living-commodity" options="-parameters" />
       <module name="furniture-living-commodity (1)" options="-parameters" />
+      <module name="furniture-service" options="-parameters" />
       <module name="renren-fast" options="-parameters" />
       <module name="renren-generator" options="-parameters" />
     </option>

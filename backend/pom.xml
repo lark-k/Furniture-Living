@@ -13,6 +13,7 @@
         <module>renren-fast</module>
         <module>renren-generator</module>
         <module>furniture-living-common</module>
+        <module>furniture-service</module>
     </modules>
 
 </project>
