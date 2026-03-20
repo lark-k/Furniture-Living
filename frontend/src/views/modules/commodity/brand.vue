@@ -41,6 +41,9 @@
         header-align="center"
         align="center"
         label="logo">
+        <template slot-scope="scope">
+          <img :src="scope.row.logo" width="80px">
+        </template>
       </el-table-column>
       <el-table-column
         prop="description"
@@ -197,7 +200,7 @@ export default {
       })
     },
     // 删除
-    deleteHandle(id,name) {
+    deleteHandle(id, name) {
       var ids = id ? [id] : this.dataListSelections.map(item => {
         return item.id
       })
