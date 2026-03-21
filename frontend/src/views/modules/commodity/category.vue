@@ -84,7 +84,8 @@ export default {
     getDataList() {
       this.$http({
         // url: this.$http.adornUrl('/commodity/category/list'),
-        url: 'http://localhost:9090/commodity/category/list/tree',
+        // url: 'http://localhost:9090/commodity/category/list/tree',
+        url: this.$http.adornUrl('/commodity/category/list/tree'),
         method: 'get',
       }).then(({data}) => {
         console.log("返回的data = ", data);
@@ -108,7 +109,8 @@ export default {
       }).then(() => {
         // 确认删除
         this.$http({
-          url: 'http://localhost:9090/commodity/category/delete',
+          // url: 'http://localhost:9090/commodity/category/delete',
+          url: this.$http.adornUrl('/commodity/category/delete'),
           method: 'post',
           data: this.$http.adornData(ids, false)
         }).then(({data}) => {
@@ -161,7 +163,8 @@ export default {
       this.categoryType = "update";      // 标记该对话框用于更新操作
       this.$http({
         // 查询数据库拿到最新的信息，用于在修改家居分类信息时的信息回显
-        url: `http://localhost:9090/commodity/category/info/${data.id}`,
+        // url: `http://localhost:9090/commodity/category/info/${data.id}`,
+        url: this.$http.adornUrl(`/commodity/category/info/${data.id}`),
         method: 'get',
       }).then(({data}) => {
         console.log(data);
@@ -179,7 +182,8 @@ export default {
       var {id, name, icon, proUnit} = this.categoryForm;
       // 修改家居分类
       this.$http({
-        url: 'http://localhost:9090/commodity/category/update',
+        // url: 'http://localhost:9090/commodity/category/update',
+        url: this.$http.adornUrl(`/commodity/category/update`),
         method: 'post',
         data: {id, name, icon, proUnit}
       }).then(({data}) => {
@@ -204,7 +208,8 @@ export default {
     addCategory() {
       // 增加家居分类
       this.$http({
-        url: 'http://localhost:9090/commodity/category/save',
+        // url: 'http://localhost:9090/commodity/category/save',
+        url: this.$http.adornUrl(`/commodity/category/save`),
         method: 'post',
         data: this.categoryForm
       }).then(({data}) => {
@@ -236,7 +241,8 @@ export default {
       }).then(() => {
           // 确认删除
           this.$http({
-            url: 'http://localhost:9090/commodity/category/delete',
+            // url: 'http://localhost:9090/commodity/category/delete',
+            url: this.$http.adornUrl(`/commodity/category/delete`),
             method: 'post',
             data: this.$http.adornData(deleteIds, false)
           }).then(({data}) => {

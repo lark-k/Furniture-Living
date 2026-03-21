@@ -135,7 +135,8 @@ export default {
       // 当switch控件发生变化时更改后台isshow值
       var {id, isshow} = data;
       this.$http({
-        url: 'http://localhost:9090/commodity/brand/update',
+        // url: 'http://localhost:9090/commodity/brand/update',
+        url: this.$http.adornUrl(`/commodity/brand/update`),
         method: 'post',
         data: {id, isshow}
       }).then(({data}) => {
@@ -158,8 +159,8 @@ export default {
     getDataList() {
       this.dataListLoading = true
       this.$http({
-        // url: this.$http.adornUrl('/commodity/brand/list'),
-        url: 'http://localhost:9090/commodity/brand/list',
+        url: this.$http.adornUrl('/commodity/brand/list'),
+        // url: 'http://localhost:9090/commodity/brand/list',
         method: 'get',
         params: this.$http.adornParams({
           'page': this.pageIndex,
@@ -213,8 +214,8 @@ export default {
         type: 'warning'
       }).then(() => {
         this.$http({
-          // url: this.$http.adornUrl('/commodity/brand/delete'),
-          url: 'http://localhost:9090/commodity/brand/delete',
+          url: this.$http.adornUrl('/commodity/brand/delete'),
+          // url: 'http://localhost:9090/commodity/brand/delete',
           method: 'post',
           data: this.$http.adornData(ids, false)
         }).then(({data}) => {

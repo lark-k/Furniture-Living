@@ -14,10 +14,26 @@ spring:
           uri: lb://furniture-living-commodity
           predicates:
             - Path=/commodity/brand/list
+
+        - id: commodity_route       # 商品模块路由
+          uri: lb://furniture-living-commodity
+          predicates:
+            - Path=/api/commodity/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+
+        - id: service_route       # oss连模块路由
+          uri: lb://furniture-service
+          predicates:
+            - Path=/api/oss/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+
         - id: renren-fast_route     # renren-fast后台服务路由
           uri: lb://renren-fast
           predicates:
             - Path=/api/**
           filters:
             # 路径重写：匹配到/api/**后，重写为/renren-fast/**
-            - RewritePath=/api/(?<segment>.*),/renren-fast/$\{segment}
+            - RewritePath=/api/(?<segment>.*), /renren-fast/$\{segment}
+
