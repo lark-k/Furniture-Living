@@ -61,17 +61,17 @@ public class BrandController {
      */
     @RequestMapping("/save")
 //    @RequiresPermissions("commodity:brand:save")
-    public R save(@Validated @RequestBody BrandEntity brand, BindingResult bindingResult) {
-        if (bindingResult.hasErrors()) {
-            // 收集后端校验的错误信息
-            Map<String, String> map = new HashMap<>();
-            bindingResult.getFieldErrors().forEach((item) -> {
-                String key = item.getField();
-                String value = item.getDefaultMessage();
-                map.put(key, value);
-            });
-            return R.error(400, "后端校验不通过").put("data", map);
-        }
+    public R save(@Validated @RequestBody BrandEntity brand/*, BindingResult bindingResult*/) {
+//        if (bindingResult.hasErrors()) {
+//            // 收集后端校验的错误信息
+//            Map<String, String> map = new HashMap<>();
+//            bindingResult.getFieldErrors().forEach((item) -> {
+//                String key = item.getField();
+//                String value = item.getDefaultMessage();
+//                map.put(key, value);
+//            });
+//            return R.error(400, "后端校验不通过").put("data", map);
+//        }
         brandService.save(brand);
         return R.ok();
     }
