@@ -1,15 +1,15 @@
-server:
-  port: 7070
-spring:
-  cloud:
-    alicloud:
-      oss:
-        endpoint: oss-cn-hangzhou.aliyuncs.com
-        bucket: furniture-living
-      access-key: LTAI5tL3oVCYLn4EvdjtYvxs
-      secret-key: ns61VRwdwYf8spqpdlUuzwG1iUq6H5
-    nacos:
-      discovery:
-        server-addr: 127.0.0.1:8848
-  application:
-    name: furniture-service
+#server:
+#  port: 7070
+#spring:
+#  cloud:
+#    alicloud:
+#      oss:
+#        endpoint: oss-cn-hangzhou.aliyuncs.com
+#        bucket: furniture-living
+#      access-key: LTAI5tL3oVCYLn4EvdjtYvxs
+#      secret-key: ns61VRwdwYf8spqpdlUuzwG1iUq6H5
+#    nacos:
+#      discovery:
+#        server-addr: 127.0.0.1:8848
+#  application:
+#    name: furniture-service

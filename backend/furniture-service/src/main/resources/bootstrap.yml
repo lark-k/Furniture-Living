@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        # nacos配置中心进行读取时必须放在bootstrap.yml文件中才能被springboot启动时所读取！！！
+        server-addr: 127.0.0.1:8848
+        namespace: f4ccd4c7-7a88-4b3b-8a2e-36f3a8b922b4
+        group: dev
+        file-extension: yaml
+  application:
+    name: furniture-service
