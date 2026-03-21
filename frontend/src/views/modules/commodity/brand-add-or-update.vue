@@ -59,13 +59,52 @@ export default {
           {required: true, message: '说明不能为空', trigger: 'blur'}
         ],
         isshow: [
-          {required: true, message: '显示不能为空', trigger: 'blur'}
+          {
+            validator:
+              (rule, value, callback) => {
+                if (value === '') {
+                  callback(new Error('是否显示不能为空'));
+                } else if (!/^[01]$/.test(value)) {
+                  callback(new Error('是否显示值必须为0或1'));
+                } else {
+                  callback();
+                }
+              }
+            ,
+            trigger: 'blur'
+          }
         ],
         firstLetter: [
-          {required: true, message: '检索首字母不能为空', trigger: 'blur'}
+          {
+            validator:
+              (rule, value, callback) => {
+                if (value === '') {
+                  callback(new Error('检索首字母不能为空'));
+                } else if (!/^[a-zA-Z]$/.test(value)) {
+                  callback(new Error('检索首字母必须为英文字母'));
+                } else {
+                  callback();
+                }
+              }
+            ,
+            trigger: 'blur'
+          }
         ],
         sort: [
-          {required: true, message: '排序不能为空', trigger: 'blur'}
+          {
+            validator:
+              (rule, value, callback) => {
+                if (value === '') {
+                  callback(new Error('排序值不能为空'));
+                } else if (!/^(0|[1-9]\d*)$/.test(value)) {
+                  callback(new Error('排序值必须满足≥0'));
+                } else {
+                  callback();
+                }
+              }
+            ,
+            trigger: 'blur'
+          }
         ]
       }
     }
