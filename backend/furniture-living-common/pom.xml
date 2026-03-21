@@ -13,6 +13,7 @@
     <packaging>jar</packaging>
     <name>furniture-living-common</name>
     <url>http://maven.apache.org</url>
+    <description>家居生活-公共服务</description>
     <dependencies>
         <dependency>
             <groupId>com.baomidou</groupId>

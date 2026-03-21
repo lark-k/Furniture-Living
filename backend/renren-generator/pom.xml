@@ -6,7 +6,7 @@
 	<artifactId>renren-generator</artifactId>
 	<version>1.0.0</version>
 	<packaging>jar</packaging>
-	<description>renren-generator</description>
+	<description>renren-generator代码生成器服务</description>
 
 	<parent>
 		<groupId>org.springframework.boot</groupId>

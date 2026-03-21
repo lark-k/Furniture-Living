@@ -14,6 +14,7 @@
         <module>renren-generator</module>
         <module>furniture-living-common</module>
         <module>furniture-service</module>
+        <module>furniture-living-gateway</module>
     </modules>
 
 </project>

@@ -9,6 +9,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="furniture-living-commodity" />
         <module name="renren-fast" />
+        <module name="furniture-living-gateway" />
         <module name="furniture-living-common" />
         <module name="furniture-service" />
         <module name="renren-generator" />

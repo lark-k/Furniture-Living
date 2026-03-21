@@ -12,6 +12,7 @@
     <packaging>war</packaging>
     <name>furniture-service</name>
     <url>http://maven.apache.org</url>
+    <description>家居生活-Oss直连服务</description>
     <properties>
         <java.version>1.8</java.version>
         <spring-cloud.version>2020.0.5</spring-cloud.version>

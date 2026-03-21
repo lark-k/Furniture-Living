@@ -6,7 +6,7 @@
     <packaging>war</packaging>
     <version>1.0-SNAPSHOT</version>
     <name>furniture-living-commodity</name>
-    <description>家居生活-商品模块</description>
+    <description>家居生活-商品服务</description>
     <url>http://maven.apache.org</url>
     <!--导入springboot父工程-->
     <parent>
