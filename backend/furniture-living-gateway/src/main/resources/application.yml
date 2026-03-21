@@ -10,7 +10,14 @@ spring:
     gateway:
       # 配置网关路由
       routes:
-        - id: test_route01
+        - id: test_route01          # 测试路由
           uri: lb://furniture-living-commodity
           predicates:
             - Path=/commodity/brand/list
+        - id: renren-fast_route     # renren-fast后台服务路由
+          uri: lb://renren-fast
+          predicates:
+            - Path=/api/**
+          filters:
+            # 路径重写：匹配到/api/**后，重写为/renren-fast/**
+            - RewritePath=/api/(?<segment>.*),/renren-fast/$\{segment}
