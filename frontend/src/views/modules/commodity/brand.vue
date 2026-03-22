@@ -136,7 +136,7 @@ export default {
       var {id, isshow} = data;
       this.$http({
         // url: 'http://localhost:9090/commodity/brand/update',
-        url: this.$http.adornUrl(`/commodity/brand/update`),
+        url: this.$http.adornUrl(`/commodity/brand/update/isshow`),
         method: 'post',
         data: {id, isshow}
       }).then(({data}) => {

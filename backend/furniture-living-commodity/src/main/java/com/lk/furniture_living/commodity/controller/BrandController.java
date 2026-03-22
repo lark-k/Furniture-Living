@@ -7,6 +7,7 @@ import java.util.Map;
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
 import com.lk.common.valid.SaveGroup;
 import com.lk.common.valid.UpdateGroup;
+import com.lk.common.valid.UpdateIsshowGroup;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
@@ -85,7 +86,16 @@ public class BrandController {
 //    @RequiresPermissions("commodity:brand:update")
     public R update(@Validated({UpdateGroup.class}) @RequestBody BrandEntity brand) {
         brandService.updateById(brand);
+        return R.ok();
+    }
 
+    /**
+     * switch控件修改isshow时调用
+     */
+    @RequestMapping("/update/isshow")
+//    @RequiresPermissions("commodity:brand:update")
+    public R updateIsshow(@Validated({UpdateIsshowGroup.class}) @RequestBody BrandEntity brand) {
+        brandService.updateById(brand);
         return R.ok();
     }
 
