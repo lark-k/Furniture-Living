@@ -6,6 +6,8 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.util.Date;
 
+import com.lk.common.valid.SaveGroup;
+import com.lk.common.valid.UpdateGroup;
 import lombok.Data;
 import org.hibernate.validator.constraints.URL;
 
@@ -27,17 +29,19 @@ public class BrandEntity implements Serializable {
      * id
      */
     @TableId
+    @NotNull(message = "修改时id不能为空",groups = {UpdateGroup.class})
+    @Null(message = "增加时id必须为空",groups = {SaveGroup.class})
     private Long id;
     /**
      * 品牌名
      */
-    @NotBlank(message = "品牌名不能为空")
+    @NotBlank(message = "品牌名不能为空",groups = {SaveGroup.class, UpdateGroup.class})
     private String name;
     /**
      * logo
      */
-    @NotBlank(message = "logo不能为空")
-    @URL(message = "logo必须为合法的url")
+    @NotBlank(message = "logo不能为空",groups = {SaveGroup.class, UpdateGroup.class})
+    @URL(message = "logo必须为合法的url",groups = {SaveGroup.class, UpdateGroup.class})
     private String logo;
     /**
      * 说明
@@ -47,22 +51,22 @@ public class BrandEntity implements Serializable {
      * 显示
      * 后面设置自定义校验器！！！
      */
-    @NotNull(message = "是否显示不能为空")
-    @Min(value = 0, message = "是否显示值必须是0或1")
-    @Max(value = 1, message = "是否显示值必须是0或1")
-    @Digits(integer = 1, fraction = 0, message = "是否显示值必须是0或1")
+    @NotNull(message = "是否显示不能为空",groups = {SaveGroup.class, UpdateGroup.class})
+    @Min(value = 0, message = "是否显示值必须是0或1",groups = {SaveGroup.class, UpdateGroup.class})
+    @Max(value = 1, message = "是否显示值必须是0或1",groups = {SaveGroup.class, UpdateGroup.class})
+    @Digits(integer = 1, fraction = 0, message = "是否显示值必须是0或1",groups = {SaveGroup.class, UpdateGroup.class})
     private Integer isshow;
     /**
      * 检索首字母
      */
-    @NotNull(message = "检索首字母不能为空")
-    @Pattern(regexp = "^[a-zA-Z]$", message = "检索首字母必须为英文字母")
+    @NotNull(message = "检索首字母不能为空",groups = {SaveGroup.class, UpdateGroup.class})
+    @Pattern(regexp = "^[a-zA-Z]$", message = "检索首字母必须为英文字母",groups = {SaveGroup.class, UpdateGroup.class})
     private String firstLetter;
     /**
      * 排序
      */
-    @NotNull(message = "排序值不能为空")
-    @Min(value = 0, message = "排序值必须≥0")
+    @NotNull(message = "排序值不能为空",groups = {SaveGroup.class, UpdateGroup.class})
+    @Min(value = 0, message = "排序值必须≥0",groups = {SaveGroup.class, UpdateGroup.class})
     private Integer sort;
 
 }

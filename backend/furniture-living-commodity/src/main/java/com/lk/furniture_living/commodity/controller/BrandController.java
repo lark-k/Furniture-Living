@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.lk.common.valid.SaveGroup;
+import com.lk.common.valid.UpdateGroup;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
@@ -61,7 +63,7 @@ public class BrandController {
      */
     @RequestMapping("/save")
 //    @RequiresPermissions("commodity:brand:save")
-    public R save(@Validated @RequestBody BrandEntity brand/*, BindingResult bindingResult*/) {
+    public R save(@Validated({SaveGroup.class}) @RequestBody BrandEntity brand/*, BindingResult bindingResult*/) {
 //        if (bindingResult.hasErrors()) {
 //            // 收集后端校验的错误信息
 //            Map<String, String> map = new HashMap<>();
@@ -81,7 +83,7 @@ public class BrandController {
      */
     @RequestMapping("/update")
 //    @RequiresPermissions("commodity:brand:update")
-    public R update(@RequestBody BrandEntity brand) {
+    public R update(@Validated({UpdateGroup.class}) @RequestBody BrandEntity brand) {
         brandService.updateById(brand);
 
         return R.ok();
