@@ -1,5 +1,6 @@
 package com.lk.furniture_living.commodity.exception;
 
+import com.lk.common.exception.ExceptionStatusCode;
 import com.lk.common.utils.R;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -32,7 +33,7 @@ public class GlobalExceptionHandler {
             String value = item.getDefaultMessage();
             map.put(key, value);
         });
-        return R.error(400, "前端表单参数校验失败").put("data", map);
+        return R.error(ExceptionStatusCode.VALID_EXCEPTION.getCode(), ExceptionStatusCode.VALID_EXCEPTION.getMsg()).put("data", map);
     }
 
     /**
@@ -43,6 +44,6 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler({Throwable.class})
     public R otherException(Throwable e) {
-        return R.error(40000, "系统未知异常");
+        return R.error(ExceptionStatusCode.UNKnow_EXCEPTION.getCode(), ExceptionStatusCode.UNKnow_EXCEPTION.getMsg());
     }
 }
