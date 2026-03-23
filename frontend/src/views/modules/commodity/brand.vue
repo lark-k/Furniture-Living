@@ -87,6 +87,7 @@
         width="150"
         label="操作">
         <template slot-scope="scope">
+          <el-button type="text" size="small" @click="categoryBrandRelation(scope.row.id)">关联</el-button>
           <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">修改</el-button>
           <el-button type="text" size="small" @click="deleteHandle(scope.row.id,scope.row.name)">删除</el-button>
         </template>
@@ -103,6 +104,39 @@
     </el-pagination>
     <!-- 弹窗, 新增 / 修改 -->
     <add-or-update v-if="addOrUpdateVisible" ref="addOrUpdate" @refreshDataList="getDataList"></add-or-update>
+
+    <!-- 品牌和分类关联的对话框-->
+    <el-dialog title="关联分类" :visible.sync="cateRelationDialogVisible" width="30%">
+      <el-popover placement="right-end" v-model="popCatelogSelectVisible">
+        <!--
+        <category-cascader :catelogPath.sync="catelogPath"></category-cascader>-->
+        <!-- 这里我们加入分类的Cascader 级联选择器, 前面我们使用过-->
+        <el-cascader
+          v-model="cascadedCategoryId" :options="categorys" :props="props"></el-cascader>
+        <div style="text-align: right; margin: 0">
+          <el-button size="mini" type="text" @click="popCatelogSelectVisible = false">取 消</el-button>
+          <el-button type="primary" size="mini" @click="addBrandCategoryRelation"> 确定</el-button>
+        </div>
+        <el-button slot="reference">新增关联</el-button>
+      </el-popover>
+      <el-table :data="cateRelationTableData" style="width: 100%">
+        <el-table-column prop="id" label="#"></el-table-column>
+        <el-table-column prop="brandName" label="品牌名"></el-table-column>
+        <el-table-column fixed="right" header-align="center" align="center" label="操作">
+          <template slot-scope="scope">
+            <el-button
+              type="text"
+              size="small"
+              @click="deleteCateRelationHandle(scope.row.id,scope.row.brandId)">移除
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <span slot="footer" class="dialog-footer">
+         <el-button @click="cateRelationDialogVisible = false">取 消</el-button>
+        <el-button type="primary" @click="cateRelationDialogVisible = false"> 确 定</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
@@ -112,6 +146,17 @@ import AddOrUpdate from './brand-add-or-update'
 export default {
   data() {
     return {
+      cateRelationDialogVisible: false,
+      cateRelationTableData: [],
+      cascadedCategoryId: [],
+      popCatelogSelectVisible: false,
+      props: {        //显示返回的家居分类的哪些字段/信息
+        value: "id",
+        label: "name",
+        children: "childrenCategories"
+      },
+      categorys: [], //所有的家居分类
+      brandId: 0,
       dataForm: {
         key: ''
       },
@@ -131,6 +176,37 @@ export default {
     this.getDataList()
   },
   methods: {
+    addBrandCategoryRelation() {
+      // 点击增加关联按钮后执行的方法
+      this.$http({
+        // 将关联信息存库保存
+        url: this.$http.adornUrl(`/commodity/categorybrandrelation/relation/save`),
+        method: 'post',
+        data: this.$http.adornData({
+          categoryId: this.cascadedCategoryId[this.cascadedCategoryId.length - 1],
+          brandId: this.brandId
+        })
+      })
+      // 增加关联信息后关闭小弹窗
+      this.popCatelogSelectVisible = false;
+    },
+    categoryBrandRelation(brandId) {
+      // 前端点击关联后执行的方法：处理分类与品牌的关联信息
+      this.brandId = brandId;
+      this.cateRelationDialogVisible = true;  // 开启对话框
+    },
+    getCategorys() {
+      // 获取商品分类树所有信息
+      this.$http({
+        // url: this.$http.adornUrl('/commodity/category/list'),
+        // url: 'http://localhost:9090/commodity/category/list/tree',
+        url: this.$http.adornUrl('/commodity/category/list/tree'),
+        method: 'get',
+      }).then(({data}) => {
+        console.log("返回的data = ", data);
+        this.categorys = data.data;
+      })
+    },
     statusChange(data) {
       // 当switch控件发生变化时更改后台isshow值
       var {id, isshow} = data;
@@ -234,6 +310,9 @@ export default {
         })
       })
     }
+  },
+  created() {
+    this.getCategorys();
   }
 }
 </script>
