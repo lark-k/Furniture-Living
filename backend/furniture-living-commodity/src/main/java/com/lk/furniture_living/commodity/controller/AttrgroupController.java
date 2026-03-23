@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.lk.furniture_living.commodity.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,6 +17,7 @@ import com.lk.furniture_living.commodity.service.AttrgroupService;
 import com.lk.common.utils.PageUtils;
 import com.lk.common.utils.R;
 
+import javax.annotation.Resource;
 
 
 /**
@@ -31,12 +33,15 @@ public class AttrgroupController {
     @Autowired
     private AttrgroupService attrgroupService;
 
+    @Resource
+    private CategoryService categoryService;
+
     /**
      * 列表
      */
     @RequestMapping("/list")
 //    @RequiresPermissions("commodity:attrgroup:list")
-    public R list(@RequestParam Map<String, Object> params){
+    public R list(@RequestParam Map<String, Object> params) {
         PageUtils page = attrgroupService.queryPage(params);
 
         return R.ok().put("page", page);
@@ -47,8 +52,8 @@ public class AttrgroupController {
      */
     @RequestMapping("/list/{categoryId}")
 //    @RequiresPermissions("commodity:attrgroup:list")
-    public R list(@RequestParam Map<String, Object> params,@PathVariable(value = "categoryId")  Long categoryId){
-        PageUtils page = attrgroupService.queryPage(params,categoryId);
+    public R list(@RequestParam Map<String, Object> params, @PathVariable(value = "categoryId") Long categoryId) {
+        PageUtils page = attrgroupService.queryPage(params, categoryId);
         return R.ok().put("page", page);
     }
 
@@ -57,9 +62,10 @@ public class AttrgroupController {
      */
     @RequestMapping("/info/{id}")
 //    @RequiresPermissions("commodity:attrgroup:info")
-    public R info(@PathVariable("id") Long id){
-		AttrgroupEntity attrgroup = attrgroupService.getById(id);
-
+    public R info(@PathVariable("id") Long id) {
+        AttrgroupEntity attrgroup = attrgroupService.getById(id);
+        Long[] cascadedCategoryId = categoryService.getCascadedCategoryId(attrgroup.getCategoryId());
+        attrgroup.setCascaderCategoryId(cascadedCategoryId);
         return R.ok().put("attrgroup", attrgroup);
     }
 
@@ -68,8 +74,8 @@ public class AttrgroupController {
      */
     @RequestMapping("/save")
 //    @RequiresPermissions("commodity:attrgroup:save")
-    public R save(@RequestBody AttrgroupEntity attrgroup){
-		attrgroupService.save(attrgroup);
+    public R save(@RequestBody AttrgroupEntity attrgroup) {
+        attrgroupService.save(attrgroup);
 
         return R.ok();
     }
@@ -79,8 +85,8 @@ public class AttrgroupController {
      */
     @RequestMapping("/update")
 //    @RequiresPermissions("commodity:attrgroup:update")
-    public R update(@RequestBody AttrgroupEntity attrgroup){
-		attrgroupService.updateById(attrgroup);
+    public R update(@RequestBody AttrgroupEntity attrgroup) {
+        attrgroupService.updateById(attrgroup);
 
         return R.ok();
     }
@@ -90,8 +96,8 @@ public class AttrgroupController {
      */
     @RequestMapping("/delete")
 //    @RequiresPermissions("commodity:attrgroup:delete")
-    public R delete(@RequestBody Long[] ids){
-		attrgroupService.removeByIds(Arrays.asList(ids));
+    public R delete(@RequestBody Long[] ids) {
+        attrgroupService.removeByIds(Arrays.asList(ids));
 
         return R.ok();
     }

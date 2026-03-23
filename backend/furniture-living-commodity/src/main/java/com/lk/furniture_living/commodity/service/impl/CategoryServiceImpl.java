@@ -2,6 +2,8 @@ package com.lk.furniture_living.commodity.service.impl;
 
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -49,6 +51,37 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryDao, CategoryEntity
         }).collect(Collectors.toList());
         return categoryTree;
     }
+
+    /**
+     * 找到categoryId 的所有父类id,
+     */
+    @Override
+    public Long[] getCascadedCategoryId(Long categoryId) {
+        List<Long> cascadedCategoryId = new ArrayList<>();
+        getParentCategoryId(categoryId, cascadedCategoryId);
+        //将顺序翻转
+        Collections.reverse(cascadedCategoryId);
+        return cascadedCategoryId.toArray(new Long[cascadedCategoryId.size()]);
+    }
+
+    /**
+     * 该方法递归的找到categoryId 的所有父分类id, 并存放到categories
+     * 注意得到的所有分类id是一个逆序的
+     *
+     * @param categoryId
+     * @param categories
+     * @return
+     */
+    private List<Long> getParentCategoryId(Long categoryId, List<Long> categories) {
+        CategoryEntity categoryEntity = this.getById(categoryId);
+        //1、将当前分类id 放入categories 数组
+        categories.add(categoryId);
+        if (categoryEntity.getParentId() != 0) {
+            getParentCategoryId(categoryEntity.getParentId(), categories);
+        }
+        return categories;
+    }
+
 
     /**
      * 递归挂载所有的子分类

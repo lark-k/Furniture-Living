@@ -1,5 +1,6 @@
 package com.lk.furniture_living.commodity.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
@@ -44,5 +45,8 @@ public class AttrgroupEntity implements Serializable {
 	 * 所属分类id
 	 */
 	private Long categoryId;
+
+	@TableField(exist = false)
+	private Long[] cascaderCategoryId;
 
 }
