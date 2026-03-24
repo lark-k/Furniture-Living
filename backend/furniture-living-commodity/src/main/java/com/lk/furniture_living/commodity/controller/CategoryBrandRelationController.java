@@ -1,9 +1,11 @@
 package com.lk.furniture_living.commodity.controller;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.lk.furniture_living.commodity.entity.BrandEntity;
 import com.lk.furniture_living.commodity.entity.CategoryEntity;
 import com.lk.furniture_living.commodity.service.BrandService;
@@ -50,6 +52,17 @@ public class CategoryBrandRelationController {
         PageUtils page = categoryBrandRelationService.queryPage(params);
 
         return R.ok().put("page", page);
+    }
+
+    /**
+     * 根据品牌id获取分类和品牌之间的关系
+     * @param brandId   品牌id
+     * @return
+     */
+    @RequestMapping(value = "/showRelationByBrandId/{brandId}")
+    public R showRelationByBrandId(@PathVariable(value = "brandId") Long brandId) {
+        List<CategoryBrandRelationEntity> relationEntities = categoryBrandRelationService.list(new QueryWrapper<CategoryBrandRelationEntity>().eq("brand_id", brandId));
+        return R.ok().put("data", relationEntities);
     }
 
     /**

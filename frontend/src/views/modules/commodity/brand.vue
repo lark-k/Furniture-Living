@@ -122,6 +122,7 @@
       <el-table :data="cateRelationTableData" style="width: 100%">
         <el-table-column prop="id" label="#"></el-table-column>
         <el-table-column prop="brandName" label="品牌名"></el-table-column>
+        <el-table-column prop="categoryName" label="分类名"></el-table-column>
         <el-table-column fixed="right" header-align="center" align="center" label="操作">
           <template slot-scope="scope">
             <el-button
@@ -176,6 +177,15 @@ export default {
     this.getDataList()
   },
   methods: {
+    showBrandCategoryRelation() {
+      this.$http({
+        url: this.$http.adornUrl(`/commodity/categorybrandrelation/showRelationByBrandId/${this.brandId}`),
+        method: 'get',
+      }).then(({data}) => {
+        console.log("返回的data = ", data);
+        this.cateRelationTableData = data.data;
+      })
+    },
     addBrandCategoryRelation() {
       // 点击增加关联按钮后执行的方法
       this.$http({
@@ -186,13 +196,18 @@ export default {
           categoryId: this.cascadedCategoryId[this.cascadedCategoryId.length - 1],
           brandId: this.brandId
         })
+      }).then(({data}) => {
+        // 刷新关系表
+        this.showBrandCategoryRelation();
+        // 增加关联信息后关闭小弹窗
+        this.popCatelogSelectVisible = false;
       })
-      // 增加关联信息后关闭小弹窗
-      this.popCatelogSelectVisible = false;
     },
     categoryBrandRelation(brandId) {
       // 前端点击关联后执行的方法：处理分类与品牌的关联信息
       this.brandId = brandId;
+      // 查询该品牌的关系数据并显示
+      this.showBrandCategoryRelation();
       this.cateRelationDialogVisible = true;  // 开启对话框
     },
     getCategorys() {
