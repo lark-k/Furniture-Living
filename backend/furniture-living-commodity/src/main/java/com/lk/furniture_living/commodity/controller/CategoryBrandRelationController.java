@@ -124,4 +124,14 @@ public class CategoryBrandRelationController {
         return R.ok();
     }
 
+    /**
+     * 根据id删除
+     */
+    @RequestMapping("/deleteByRelationId/{relationId}")
+//    @RequiresPermissions("commodity:categorybrandrelation:delete")
+    public R deleteById(@PathVariable(value = "relationId")  Long relationId) {
+        categoryBrandRelationService.removeById(relationId);
+        return R.ok();
+    }
+
 }

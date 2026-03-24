@@ -177,6 +177,33 @@ export default {
     this.getDataList()
   },
   methods: {
+    deleteCateRelationHandle(relationId, brandId) {
+      // todo 移除关联信息需要执行的方法
+      this.$confirm(`确定删除该条关联信息吗？`, '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.$http({
+          url: this.$http.adornUrl(`/commodity/categorybrandrelation/deleteByRelationId/${relationId}`),
+          method: 'post',
+        }).then(({data}) => {
+          if (data.code === 0) {
+            this.$message({
+              message: '删除成功',
+              type: 'success'
+            });
+            // 刷新关系数据
+            this.showBrandCategoryRelation();
+          } else {
+            this.$message({
+              message: '删除失败',
+              type: 'warning',
+            })
+          }
+        })
+      })
+    },
     showBrandCategoryRelation() {
       this.$http({
         url: this.$http.adornUrl(`/commodity/categorybrandrelation/showRelationByBrandId/${this.brandId}`),
