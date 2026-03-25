@@ -27,6 +27,7 @@
             <el-button v-if="isAuth('commodity:attrgroup:delete')" type="danger" @click="deleteHandle()"
                        :disabled="dataListSelections.length <= 0">批量删除
             </el-button>
+            <el-button @click="refresh()" type="primary">刷新</el-button>
           </el-form-item>
         </el-form>
         <el-table
@@ -138,6 +139,10 @@ export default {
     this.getDataList()
   },
   methods: {
+    refresh(){
+      this.categoryId = 0;
+      this.getDataList();
+    },
     nodeClick(data) {
       // 点击树形控件时触发
       if (data.catLevel == 3) {
