@@ -49,7 +49,7 @@ public class AttrController {
     }
 
     /**
-     * 列表
+     * 基本属性列表
      */
     @RequestMapping("/list/{categoryId}")
 //    @RequiresPermissions("commodity:attr:list")
@@ -57,6 +57,17 @@ public class AttrController {
         PageUtils page = attrService.queryPage(params,categoryId);
         return R.ok().put("page", page);
     }
+
+    /**
+     * 销售属性列表
+     */
+    @RequestMapping("/sales/list/{categoryId}")
+//    @RequiresPermissions("commodity:attr:list")
+    public R salesList(@RequestParam Map<String, Object> params,@PathVariable(value = "categoryId") Long categoryId){
+        PageUtils page = attrService.querySalesPage(params,categoryId);
+        return R.ok().put("page", page);
+    }
+
 
 
     /**

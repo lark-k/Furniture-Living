@@ -53,11 +53,31 @@ public class AttrServiceImpl extends ServiceImpl<AttrDao, AttrEntity> implements
     @Override
     public PageUtils queryPage(Map<String, Object> params, Long categoryId) {
         // 搜索框输入的查询条件
-        String key = (String)params.get("key");
+        String key = (String) params.get("key");
         QueryWrapper<AttrEntity> queryWrapper = new QueryWrapper<>();
         // 查询所有的基本属性
         queryWrapper.eq("attr_type", 1);
-        if(!categoryId.equals(0L)){
+        if (!categoryId.equals(0L)) {
+            queryWrapper.eq("category_id", categoryId);
+        }
+        if (StringUtils.isNotBlank(key)) {
+            queryWrapper.and(wrapper -> wrapper.eq("attr_id", key).or().like("attr_name", key));
+        }
+        IPage<AttrEntity> page = this.page(
+                new Query<AttrEntity>().getPage(params),
+                queryWrapper
+        );
+        return new PageUtils(page);
+    }
+
+    @Override
+    public PageUtils querySalesPage(Map<String, Object> params, Long categoryId) {
+        // 搜索框输入的查询条件
+        String key = (String) params.get("key");
+        QueryWrapper<AttrEntity> queryWrapper = new QueryWrapper<>();
+        // 查询所有的销售属性
+        queryWrapper.eq("attr_type", 0);
+        if (!categoryId.equals(0L)) {
             queryWrapper.eq("category_id", categoryId);
         }
         if (StringUtils.isNotBlank(key)) {

@@ -20,5 +20,7 @@ public interface AttrService extends IService<AttrEntity> {
     void saveAttrAndRelation(AttrEntity attr);
 
     PageUtils queryPage(Map<String, Object> params, Long categoryId);
+
+    PageUtils querySalesPage(Map<String, Object> params, Long categoryId);
 }
 

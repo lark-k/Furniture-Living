@@ -128,7 +128,7 @@ import AddOrUpdate from './attr-add-or-update'
 export default {
   data() {
     return {
-      data:[],
+      data: [],
       defaultProps: {
         children: 'childrenCategories',
         label: 'name'
@@ -156,8 +156,9 @@ export default {
     this.getCategoryTreeList()
   },
   methods: {
-    refresh(){
+    refresh() {
       this.categoryId = 0;
+      this.dataForm.key = '';
       this.getDataList();
     },
     nodeClick(data) {

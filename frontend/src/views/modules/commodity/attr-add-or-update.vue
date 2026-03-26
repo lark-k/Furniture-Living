@@ -177,6 +177,7 @@ export default {
               this.dataForm.categoryId = data.attr.categoryId
               this.dataForm.showDesc = data.attr.showDesc
               this.cascadedCategoryId = data.attr.cascadedCategoryId
+              this.dataForm.attrGroupId = data.attr.attrGroupId
             }
           })
         }
