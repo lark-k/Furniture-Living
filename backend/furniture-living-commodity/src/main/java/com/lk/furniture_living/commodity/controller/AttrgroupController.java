@@ -1,10 +1,15 @@
 package com.lk.furniture_living.commodity.controller;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.lk.furniture_living.commodity.entity.AttrAttrgroupRelationEntity;
+import com.lk.furniture_living.commodity.entity.AttrEntity;
+import com.lk.furniture_living.commodity.service.AttrAttrgroupRelationService;
 import com.lk.furniture_living.commodity.service.CategoryService;
+import com.lk.furniture_living.commodity.service.impl.AttrAttrgroupRelationServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -35,6 +40,8 @@ public class AttrgroupController {
 
     @Resource
     private CategoryService categoryService;
+    @Resource
+    private AttrAttrgroupRelationService attrAttrgroupRelationService;
 
     /**
      * 列表
@@ -102,4 +109,42 @@ public class AttrgroupController {
         return R.ok();
     }
 
+    @RequestMapping("{attrGroupId}/attr/relation")
+    public R getGroupRelationAttr(@PathVariable(value = "attrGroupId") Long attrGroupId) {
+        List<AttrEntity> attrEntities = attrgroupService.getGroupRelationAttr(attrGroupId);
+        return R.ok().put("data", attrEntities);
+    }
+
+    @RequestMapping("/attr/relation/delete")
+    public R batchDeleteRelation(@RequestBody AttrAttrgroupRelationEntity[] attrAttrgroupRelationEntities) {
+        attrgroupService.batchDeleteRelation(attrAttrgroupRelationEntities);
+        return R.ok();
+    }
+
+    /**
+     * 显示可以关联的基本属性
+     *
+     * @param params
+     * @param attrGroupId
+     * @return
+     */
+    @RequestMapping("{attrGroupId}/noattr/relation")
+    public R showAllowRelation(@RequestParam Map<String, Object> params,
+                               @PathVariable(value = "attrGroupId") Long attrGroupId) {
+
+        PageUtils page = attrgroupService.showAllowRelation(params, attrGroupId);
+        return R.ok().put("page", page);
+    }
+
+    /**
+     * 批量增加属性-属性组之间的关系
+     *
+     * @param attrAttrgroupRelationEntities
+     * @return
+     */
+    @RequestMapping("/attr/relation")
+    public R addRelation(@RequestBody AttrAttrgroupRelationEntity[] attrAttrgroupRelationEntities) {
+        attrAttrgroupRelationService.saveBatch(Arrays.asList(attrAttrgroupRelationEntities));
+        return R.ok();
+    }
 }

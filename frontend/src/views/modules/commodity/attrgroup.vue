@@ -85,6 +85,7 @@
             width="150"
             label="操作">
             <template slot-scope="scope">
+              <el-button type="text" size="small" @click="relationAttrHandle(scope.row.id)">关联</el-button>
               <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">修改</el-button>
               <el-button type="text" size="small" @click="deleteHandle(scope.row.id)">删除</el-button>
             </template>
@@ -101,6 +102,7 @@
         </el-pagination>
         <!-- 弹窗, 新增 / 修改 -->
         <add-or-update v-if="addOrUpdateVisible" ref="addOrUpdate" @refreshDataList="getDataList"></add-or-update>
+        <RelationUpdate v-if="relationVisible" ref="relationUpdate" @refreshData="getDataList"></RelationUpdate>
       </div>
     </el-col>
   </el-row>
@@ -109,10 +111,13 @@
 
 <script>
 import AddOrUpdate from './attrgroup-add-or-update'
+import RelationUpdate from "./attrgroup-attr-relation";
 
 export default {
   data() {
     return {
+      //显示某个属性分组下关联的所有商品属性(基本属性)情况
+      relationVisible: false,
       data: [],
       defaultProps: {
         children: 'childrenCategories',
@@ -133,13 +138,20 @@ export default {
     }
   },
   components: {
-    AddOrUpdate
+    AddOrUpdate, RelationUpdate
   },
   activated() {
     this.getDataList()
   },
   methods: {
-    refresh(){
+    //处理分组与属性的关联
+    relationAttrHandle(groupId) {
+      this.relationVisible = true;
+      this.$nextTick(() => {
+        this.$refs.relationUpdate.init(groupId);
+      });
+    },
+    refresh() {
       this.categoryId = 0;
       this.getDataList();
     },
