@@ -56,7 +56,8 @@ public class CategoryBrandRelationController {
 
     /**
      * 根据品牌id获取分类和品牌之间的关系
-     * @param brandId   品牌id
+     *
+     * @param brandId 品牌id
      * @return
      */
     @RequestMapping(value = "/showRelationByBrandId/{brandId}")
@@ -129,9 +130,21 @@ public class CategoryBrandRelationController {
      */
     @RequestMapping("/deleteByRelationId/{relationId}")
 //    @RequiresPermissions("commodity:categorybrandrelation:delete")
-    public R deleteById(@PathVariable(value = "relationId")  Long relationId) {
+    public R deleteById(@PathVariable(value = "relationId") Long relationId) {
         categoryBrandRelationService.removeById(relationId);
         return R.ok();
+    }
+
+    /**
+     * 根据分类id获取与这个分类id所关联的所有品牌信息
+     *
+     * @param categoryId
+     * @return
+     */
+    @RequestMapping("/brands/list")
+    public R getBrandsByCategoryId(@RequestParam(value = "catId") Long categoryId) {
+        List<BrandEntity> brands = categoryBrandRelationService.getBrandsByCategoryId(categoryId);
+        return R.ok().put("data", brands);
     }
 
 }
