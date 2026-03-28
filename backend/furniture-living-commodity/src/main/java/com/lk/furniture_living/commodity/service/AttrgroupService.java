@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.lk.common.utils.PageUtils;
 import com.lk.furniture_living.commodity.entity.AttrAttrgroupRelationEntity;
 import com.lk.furniture_living.commodity.entity.AttrEntity;
+import com.lk.furniture_living.commodity.entity.AttrGroupWithAttrsVO;
 import com.lk.furniture_living.commodity.entity.AttrgroupEntity;
 
 import java.util.List;
@@ -33,5 +34,12 @@ public interface AttrgroupService extends IService<AttrgroupEntity> {
      * @return
      */
     PageUtils showAllowRelation(Map<String, Object> params, Long attrGroupId);
+
+    /**
+     * 根据分类id得到所关联的所有属性组以及每个属性组下关联的基本属性
+     * @param categoryId    分类id
+     * @return
+     */
+    List<AttrGroupWithAttrsVO> getAttrGroupWithAttr(Long categoryId);
 }
 

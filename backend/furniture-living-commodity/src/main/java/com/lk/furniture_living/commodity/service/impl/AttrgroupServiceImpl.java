@@ -4,8 +4,10 @@ import com.lk.furniture_living.commodity.dao.AttrAttrgroupRelationDao;
 import com.lk.furniture_living.commodity.dao.AttrDao;
 import com.lk.furniture_living.commodity.entity.AttrAttrgroupRelationEntity;
 import com.lk.furniture_living.commodity.entity.AttrEntity;
+import com.lk.furniture_living.commodity.entity.AttrGroupWithAttrsVO;
 import com.lk.furniture_living.commodity.service.AttrService;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -103,7 +105,7 @@ public class AttrgroupServiceImpl extends ServiceImpl<AttrgroupDao, AttrgroupEnt
         List<Long> attrGroupIds = group.stream().map(AttrgroupEntity::getId).collect(Collectors.toList());
         List<AttrAttrgroupRelationEntity> relationEntities = attrAttrgroupRelationDao.selectList(new QueryWrapper<AttrAttrgroupRelationEntity>().in("attr_group_id", attrGroupIds));
         List<Long> attrIds = relationEntities.stream().map(AttrAttrgroupRelationEntity::getAttrId).collect(Collectors.toList());
-        if(!attrIds.isEmpty()){
+        if (!attrIds.isEmpty()) {
             // 排除已经关联了其它属性组的属性
             queryWrapper.notIn("attr_id", attrIds);
         }
@@ -122,6 +124,24 @@ public class AttrgroupServiceImpl extends ServiceImpl<AttrgroupDao, AttrgroupEnt
         );
 
         return new PageUtils(page);
+    }
+
+    @Override
+    public List<AttrGroupWithAttrsVO> getAttrGroupWithAttr(Long categoryId) {
+
+        // 根据分类id获取该分类下的所有属性组
+        List<AttrgroupEntity> attrGroupEntities = list(new QueryWrapper<AttrgroupEntity>().eq("category_id", categoryId));
+        List<AttrGroupWithAttrsVO> attrGroupWithAttrsVOS = attrGroupEntities.stream().map((item) -> {
+            // 遍历所有的属性组对象，然后将属性copy给VO对象，最后收集成集合
+            AttrGroupWithAttrsVO attrGroupWithAttrsVO = new AttrGroupWithAttrsVO();
+            BeanUtils.copyProperties(item, attrGroupWithAttrsVO);
+            // 根据属性组id查询所有的基本属性，并设置给vo对象
+            List<AttrEntity> attrs = getGroupRelationAttr(attrGroupWithAttrsVO.getId());
+            attrGroupWithAttrsVO.setAttrs(attrs);
+            return attrGroupWithAttrsVO;
+        }).collect(Collectors.toList());
+        return attrGroupWithAttrsVOS;
+
     }
 
 }

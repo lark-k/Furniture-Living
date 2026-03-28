@@ -7,6 +7,7 @@ import java.util.Map;
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
 import com.lk.furniture_living.commodity.entity.AttrAttrgroupRelationEntity;
 import com.lk.furniture_living.commodity.entity.AttrEntity;
+import com.lk.furniture_living.commodity.entity.AttrGroupWithAttrsVO;
 import com.lk.furniture_living.commodity.service.AttrAttrgroupRelationService;
 import com.lk.furniture_living.commodity.service.CategoryService;
 import com.lk.furniture_living.commodity.service.impl.AttrAttrgroupRelationServiceImpl;
@@ -146,5 +147,18 @@ public class AttrgroupController {
     public R addRelation(@RequestBody AttrAttrgroupRelationEntity[] attrAttrgroupRelationEntities) {
         attrAttrgroupRelationService.saveBatch(Arrays.asList(attrAttrgroupRelationEntities));
         return R.ok();
+    }
+
+    /**
+     * 根据分类id得到所关联的所有属性组以及每个属性组下关联的基本属性
+     *
+     * @param categoryId 分类id
+     * @return
+     */
+    @RequestMapping("/{catalogId}/withattr")
+    public R getAttrGroupWithAttr(@PathVariable(value = "catalogId") Long categoryId) {
+        List<AttrGroupWithAttrsVO> attrGroupWithAttrsVOS = attrgroupService.getAttrGroupWithAttr(categoryId);
+        return R.ok().put("data", attrGroupWithAttrsVOS);
+
     }
 }
