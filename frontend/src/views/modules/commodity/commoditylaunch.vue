@@ -143,7 +143,7 @@
                     <el-checkbox
                       v-if="dataResp.saleAttrs[aidx].valueSelect != ''"
                       :label="val"
-                      v-for="val in dataResp.saleAttrs[aidx].valueSelect.split(';')"
+                      v-for="val in dataResp.saleAttrs[aidx].valueSelect.split(',')"
                       :key="val"
                     ></el-checkbox>
                     <div style="margin-left:20px;display:inline">
@@ -717,7 +717,7 @@ export default {
       if (!this.dataResp.steped[1]) {
         this.$http({
           //url: `http://localhost:9090/commodity/attr/sale/list/${this.spu.catalogId}`,
-          url: this.$http.adornUrl(`/commodity/attr/sale/list/${this.spu.catalogId}`),
+          url: this.$http.adornUrl(`/commodity/baseattr/sales/list/${this.spu.catalogId}`),
           method: "get",
           params: this.$http.adornParams({
             page: 1,
