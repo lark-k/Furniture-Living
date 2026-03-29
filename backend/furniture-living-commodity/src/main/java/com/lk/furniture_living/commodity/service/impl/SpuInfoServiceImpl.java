@@ -1,7 +1,9 @@
 package com.lk.furniture_living.commodity.service.impl;
 
+import com.lk.furniture_living.commodity.entity.SpuImagesEntity;
 import com.lk.furniture_living.commodity.entity.SpuInfoDescEntity;
 import com.lk.furniture_living.commodity.entity.vo.SpuSaveVO;
+import com.lk.furniture_living.commodity.service.SpuImagesService;
 import com.lk.furniture_living.commodity.service.SpuInfoDescService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -9,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -27,6 +30,8 @@ import javax.annotation.Resource;
 public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> implements SpuInfoService {
     @Resource
     private SpuInfoDescService spuInfoDescService;
+    @Resource
+    private SpuImagesService spuImagesService;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -65,6 +70,29 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
             spuInfoDescEntity.setDecript(String.join(",", decript));
         }
         spuInfoDescService.saveDesc(spuInfoDescEntity);
+
+        // 3、批量保存spu图片集信息
+        SpuImagesEntity spuImagesEntity = new SpuImagesEntity();
+        List<String> images = spuSaveVO.getImages();
+        if (images == null || images.isEmpty()) {
+            // 前端没有上传图片集则给一个默认图片
+            spuImagesEntity.setImgUrl("default.jpg");
+            spuImagesEntity.setSpuId(spuBaseInfoEntity.getId());
+            spuImagesEntity.setDefaultImg(0);
+            spuImagesService.save(spuImagesEntity);
+        } else {
+            // 遍历图片集后批量保存
+            List<SpuImagesEntity> spuImagesEntities = images.stream().map((image) -> {
+                SpuImagesEntity entity = new SpuImagesEntity();
+                entity.setImgUrl(image);
+                entity.setSpuId(spuBaseInfoEntity.getId());
+                entity.setDefaultImg(1);
+                return entity;
+            }).collect(Collectors.toList());
+            spuImagesService.saveBatch(spuImagesEntities);
+        }
+
+
     }
 
 }
