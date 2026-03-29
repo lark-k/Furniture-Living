@@ -1,6 +1,10 @@
 package com.lk.furniture_living.commodity.service.impl;
 
+import com.lk.furniture_living.commodity.entity.vo.SpuSaveVO;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+
+import java.util.Date;
 import java.util.Map;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -24,6 +28,21 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
         );
 
         return new PageUtils(page);
+    }
+
+    @Override
+    public void saveSpuBaseInfo(SpuInfoEntity spuBaseInfoEntity) {
+        this.save(spuBaseInfoEntity);
+    }
+
+    @Override
+    public void saveSpuInfo(SpuSaveVO spuSaveVO) {
+        // 1、保存spu的基本信息
+        SpuInfoEntity spuBaseInfoEntity = new SpuInfoEntity();
+        BeanUtils.copyProperties(spuSaveVO, spuBaseInfoEntity);
+        spuBaseInfoEntity.setCreateTime(new Date());
+        spuBaseInfoEntity.setUpdateTime(new Date());
+        this.saveSpuBaseInfo(spuBaseInfoEntity);
     }
 
 }
