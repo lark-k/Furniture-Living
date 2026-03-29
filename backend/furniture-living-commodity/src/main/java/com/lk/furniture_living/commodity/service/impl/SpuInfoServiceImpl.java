@@ -1,11 +1,15 @@
 package com.lk.furniture_living.commodity.service.impl;
 
+import com.lk.furniture_living.commodity.entity.SpuInfoDescEntity;
 import com.lk.furniture_living.commodity.entity.vo.SpuSaveVO;
+import com.lk.furniture_living.commodity.service.SpuInfoDescService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
+
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -16,9 +20,13 @@ import com.lk.furniture_living.commodity.dao.SpuInfoDao;
 import com.lk.furniture_living.commodity.entity.SpuInfoEntity;
 import com.lk.furniture_living.commodity.service.SpuInfoService;
 
+import javax.annotation.Resource;
+
 
 @Service("spuInfoService")
 public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> implements SpuInfoService {
+    @Resource
+    private SpuInfoDescService spuInfoDescService;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -37,12 +45,26 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
 
     @Override
     public void saveSpuInfo(SpuSaveVO spuSaveVO) {
+
         // 1、保存spu的基本信息
         SpuInfoEntity spuBaseInfoEntity = new SpuInfoEntity();
         BeanUtils.copyProperties(spuSaveVO, spuBaseInfoEntity);
         spuBaseInfoEntity.setCreateTime(new Date());
         spuBaseInfoEntity.setUpdateTime(new Date());
         this.saveSpuBaseInfo(spuBaseInfoEntity);
+
+        // 2、批量保存spu描述图片信息
+        SpuInfoDescEntity spuInfoDescEntity = new SpuInfoDescEntity();
+        spuInfoDescEntity.setSpuId(spuBaseInfoEntity.getId());
+        List<String> decript = spuSaveVO.getDecript();
+        if (decript == null || decript.isEmpty()) {
+            // 前端没有上传描述图片则给一个默认图片
+            spuInfoDescEntity.setDecript("default.jpg");
+        } else {
+            // 多张描述图片中间用逗号隔开
+            spuInfoDescEntity.setDecript(String.join(",", decript));
+        }
+        spuInfoDescService.saveDesc(spuInfoDescEntity);
     }
 
 }

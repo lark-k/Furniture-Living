@@ -16,5 +16,11 @@ import java.util.Map;
 public interface SpuInfoDescService extends IService<SpuInfoDescEntity> {
 
     PageUtils queryPage(Map<String, Object> params);
+
+    /**
+     * 批量保存spu描述图片
+     * @param spuInfoDescEntity spu描述图片实体
+     */
+    void saveDesc(SpuInfoDescEntity spuInfoDescEntity);
 }
 
