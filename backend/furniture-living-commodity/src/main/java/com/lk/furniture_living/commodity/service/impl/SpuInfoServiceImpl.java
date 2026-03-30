@@ -2,6 +2,8 @@ package com.lk.furniture_living.commodity.service.impl;
 
 import com.lk.furniture_living.commodity.entity.*;
 import com.lk.furniture_living.commodity.entity.vo.BaseAttrs;
+import com.lk.furniture_living.commodity.entity.vo.Images;
+import com.lk.furniture_living.commodity.entity.vo.Skus;
 import com.lk.furniture_living.commodity.entity.vo.SpuSaveVO;
 import com.lk.furniture_living.commodity.service.*;
 import org.springframework.beans.BeanUtils;
@@ -33,6 +35,8 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
     private AttrService attrService;
     @Resource
     private ProductAttrValueService productAttrValueService;
+    @Resource
+    private SkuInfoService skuInfoService;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -111,7 +115,33 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
         }
 
         // 5、保存sku基本信息
-
+        List<Skus> skus = spuSaveVO.getSkus();
+        if (!skus.isEmpty()) {
+            List<SkuInfoEntity> skuInfoEntities = skus.stream().map((sku) -> {
+                SkuInfoEntity skuInfoEntity = new SkuInfoEntity();
+                skuInfoEntity.setSpuId(spuBaseInfoEntity.getId());
+                skuInfoEntity.setPrice(sku.getPrice());
+                skuInfoEntity.setSkuName(sku.getSkuName());
+                skuInfoEntity.setSkuSubtitle(sku.getSkuSubtitle());
+                skuInfoEntity.setSkuTitle(sku.getSkuTitle());
+                skuInfoEntity.setCatalogId(spuSaveVO.getCatalogId());
+                skuInfoEntity.setBrandId(spuSaveVO.getBrandId());
+                skuInfoEntity.setSaleCount(0L);
+                String defaultImg = "default.jpg";
+                List<Images> imagesList = sku.getImages();
+                if (imagesList != null && !imagesList.isEmpty()) {
+                    for (Images image : imagesList) {
+                        if (image.getDefaultImg() == 1) {
+                            // 该图片是默认图片
+                            defaultImg = image.getImgUrl();
+                        }
+                    }
+                }
+                skuInfoEntity.setSkuDefaultImg(defaultImg);
+                return skuInfoEntity;
+            }).collect(Collectors.toList());
+            skuInfoService.saveBatch(skuInfoEntities);
+        }
     }
 
 }
