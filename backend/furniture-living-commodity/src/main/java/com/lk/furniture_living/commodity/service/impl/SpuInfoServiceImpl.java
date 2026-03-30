@@ -92,6 +92,7 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
             spuImagesService.saveBatch(spuImagesEntities);
         }
 
+        // 4、保存spu基本属性信息
 
     }
 
