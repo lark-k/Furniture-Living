@@ -101,7 +101,7 @@
                     placeholder="请选择或输入值"
                   >
                     <el-option
-                      v-for="(val,vidx) in attr.valueSelect.split(';')"
+                      v-for="(val,vidx) in attr.valueSelect.split(',')"
                       :key="vidx"
                       :label="val"
                       :value="val"

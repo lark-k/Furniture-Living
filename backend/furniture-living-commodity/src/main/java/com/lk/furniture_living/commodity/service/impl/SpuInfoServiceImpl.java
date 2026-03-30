@@ -1,10 +1,9 @@
 package com.lk.furniture_living.commodity.service.impl;
 
-import com.lk.furniture_living.commodity.entity.SpuImagesEntity;
-import com.lk.furniture_living.commodity.entity.SpuInfoDescEntity;
+import com.lk.furniture_living.commodity.entity.*;
+import com.lk.furniture_living.commodity.entity.vo.BaseAttrs;
 import com.lk.furniture_living.commodity.entity.vo.SpuSaveVO;
-import com.lk.furniture_living.commodity.service.SpuImagesService;
-import com.lk.furniture_living.commodity.service.SpuInfoDescService;
+import com.lk.furniture_living.commodity.service.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -20,8 +19,6 @@ import com.lk.common.utils.PageUtils;
 import com.lk.common.utils.Query;
 
 import com.lk.furniture_living.commodity.dao.SpuInfoDao;
-import com.lk.furniture_living.commodity.entity.SpuInfoEntity;
-import com.lk.furniture_living.commodity.service.SpuInfoService;
 
 import javax.annotation.Resource;
 
@@ -32,6 +29,10 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
     private SpuInfoDescService spuInfoDescService;
     @Resource
     private SpuImagesService spuImagesService;
+    @Resource
+    private AttrService attrService;
+    @Resource
+    private ProductAttrValueService productAttrValueService;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -93,6 +94,21 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
         }
 
         // 4、保存spu基本属性信息
+        List<BaseAttrs> baseAttrs = spuSaveVO.getBaseAttrs();
+        if (!baseAttrs.isEmpty()) {
+            List<ProductAttrValueEntity> productAttrValueEntities = baseAttrs.stream().map((baseAttr) -> {
+                ProductAttrValueEntity productAttrValueEntity = new ProductAttrValueEntity();
+                productAttrValueEntity.setSpuId(spuBaseInfoEntity.getId());
+                productAttrValueEntity.setAttrId(baseAttr.getAttrId());
+                productAttrValueEntity.setAttrSort(0);
+                productAttrValueEntity.setQuickShow(baseAttr.getShowDesc());
+                productAttrValueEntity.setAttrValue(baseAttr.getAttrValues());
+                AttrEntity attrEntity = attrService.getById(baseAttr.getAttrId());
+                productAttrValueEntity.setAttrName(attrEntity.getAttrName());
+                return productAttrValueEntity;
+            }).collect(Collectors.toList());
+            productAttrValueService.saveBatch(productAttrValueEntities);
+        }
 
     }
 
