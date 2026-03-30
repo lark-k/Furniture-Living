@@ -79,7 +79,7 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
             // 前端没有上传图片集则给一个默认图片
             spuImagesEntity.setImgUrl("default.jpg");
             spuImagesEntity.setSpuId(spuBaseInfoEntity.getId());
-            spuImagesEntity.setDefaultImg(0);
+            spuImagesEntity.setDefaultImg(1);
             spuImagesService.save(spuImagesEntity);
         } else {
             // 遍历图片集后批量保存
@@ -87,7 +87,7 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
                 SpuImagesEntity entity = new SpuImagesEntity();
                 entity.setImgUrl(image);
                 entity.setSpuId(spuBaseInfoEntity.getId());
-                entity.setDefaultImg(1);
+                entity.setDefaultImg(0);
                 return entity;
             }).collect(Collectors.toList());
             spuImagesService.saveBatch(spuImagesEntities);
@@ -109,6 +109,8 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
             }).collect(Collectors.toList());
             productAttrValueService.saveBatch(productAttrValueEntities);
         }
+
+        // 5、保存sku基本信息
 
     }
 
