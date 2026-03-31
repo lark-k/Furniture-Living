@@ -76,7 +76,7 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
         List<String> decript = spuSaveVO.getDecript();
         if (decript == null || decript.isEmpty()) {
             // 前端没有上传描述图片则给一个默认图片
-            spuInfoDescEntity.setDecript("default.jpg");
+            spuInfoDescEntity.setDecript("https://furniture-living.oss-cn-hangzhou.aliyuncs.com/2026-03-31/4f52f796-ab3f-4d6a-8349-2a1163c19c80_1773848427912.png");
         } else {
             // 多张描述图片中间用逗号隔开
             spuInfoDescEntity.setDecript(String.join(",", decript));

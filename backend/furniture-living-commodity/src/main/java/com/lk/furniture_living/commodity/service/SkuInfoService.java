@@ -16,5 +16,11 @@ import java.util.Map;
 public interface SkuInfoService extends IService<SkuInfoEntity> {
 
     PageUtils queryPage(Map<String, Object> params);
+
+    /**
+     * 条件分页检索
+     * @param params 查询条件
+     */
+    PageUtils queryPageByCondition(Map<String, Object> params);
 }
 
