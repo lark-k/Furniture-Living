@@ -42,6 +42,8 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
     private SkuImagesService skuImagesService;
     @Resource
     private SkuSaleAttrValueService skuSaleAttrValueService;
+    @Resource
+    private SpuInfoDao spuInfoDao;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -207,6 +209,16 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
                 queryWrapper
         );
         return new PageUtils(page);
+    }
+
+    @Override
+    public void up(Long spuId) {
+        spuInfoDao.up(spuId);
+    }
+
+    @Override
+    public void down(Long spuId) {
+        spuInfoDao.down(spuId);
     }
 
 }

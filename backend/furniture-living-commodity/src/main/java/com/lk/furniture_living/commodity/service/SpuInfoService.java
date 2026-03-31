@@ -35,5 +35,15 @@ public interface SpuInfoService extends IService<SpuInfoEntity> {
      * @param params 检索条件
      */
     PageUtils queryPageByCondition(Map<String, Object> params);
+
+    /**
+     * 上架
+     */
+    void up(Long spuId);
+
+    /**
+     * 下架
+     */
+    void down(Long spuId);
 }
 

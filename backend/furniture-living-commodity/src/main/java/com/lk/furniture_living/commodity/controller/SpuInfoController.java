@@ -87,4 +87,22 @@ public class SpuInfoController {
         return R.ok();
     }
 
+    /**
+     * 上架
+     */
+    @RequestMapping("/{spuId}/up")
+    public R up(@PathVariable Long spuId){
+        spuInfoService.up(spuId);
+        return R.ok();
+    }
+
+    /**
+     * 下架
+     */
+    @RequestMapping("/{spuId}/down")
+    public R down(@PathVariable Long spuId){
+        spuInfoService.down(spuId);
+        return R.ok();
+    }
+
 }
