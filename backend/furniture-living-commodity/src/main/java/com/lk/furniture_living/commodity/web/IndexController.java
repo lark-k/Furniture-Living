@@ -1,7 +1,13 @@
 package com.lk.furniture_living.commodity.web;
 
+import com.lk.furniture_living.commodity.entity.CategoryEntity;
+import com.lk.furniture_living.commodity.service.CategoryService;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -12,9 +18,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
  */
 @Controller
 public class IndexController {
+    @Resource
+    private CategoryService categoryService;
 
     @RequestMapping({"/", "/index.html"})
-    public String index() {
+    public String index(Model model) {
+        List<CategoryEntity> level1Categories = categoryService.getLevel1Categories();
+        model.addAttribute("categories", level1Categories);
         return "index";
     }
 }

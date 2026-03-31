@@ -64,6 +64,14 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryDao, CategoryEntity
         return cascadedCategoryId.toArray(new Long[cascadedCategoryId.size()]);
     }
 
+    @Override
+    public List<CategoryEntity> getLevel1Categories() {
+        QueryWrapper<CategoryEntity> wrapper = new QueryWrapper<>();
+        wrapper.eq("parent_id", 0);
+        List<CategoryEntity> oneLevelCategories = this.list(wrapper);
+        return oneLevelCategories;
+    }
+
     /**
      * 该方法递归的找到categoryId 的所有父分类id, 并存放到categories
      * 注意得到的所有分类id是一个逆序的

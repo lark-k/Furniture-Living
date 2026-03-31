@@ -33,5 +33,10 @@ public interface CategoryService extends IService<CategoryEntity> {
      * 找到cascadedCategoryId 的[第1级分类id, 第2级分类id, 第3级分类id]
      */
     Long[] getCascadedCategoryId(Long categoryId);
+
+    /**
+     * 获取所有的一级分类
+     */
+    List<CategoryEntity> getLevel1Categories();
 }
 

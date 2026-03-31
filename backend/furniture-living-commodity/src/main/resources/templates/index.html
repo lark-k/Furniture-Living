@@ -200,8 +200,8 @@
         <div class="header_banner">
             <div class="header_main_left">
                 <ul>
-                    <li>
-                        <a href="#" class="header_main_left_a"><b>家用电器</b></a>
+                    <li th:each="category:${categories}">
+                        <a href="#" class="header_main_left_a"><b th:text="${category.getName()}">家用电器</b></a>
                     </li>
                 </ul>
             </div>
