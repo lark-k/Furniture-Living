@@ -30,5 +30,10 @@ public interface SpuInfoService extends IService<SpuInfoEntity> {
      */
     void saveSpuInfo(SpuSaveVO spuSaveVO);
 
+    /**
+     * 根据检索条件查询spu信息
+     * @param params 检索条件
+     */
+    PageUtils queryPageByCondition(Map<String, Object> params);
 }
 

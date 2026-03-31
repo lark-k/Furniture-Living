@@ -23,6 +23,9 @@ import com.lk.furniture_living.commodity.dao.SpuInfoDao;
 import javax.annotation.Resource;
 
 
+/**
+ * @author LK
+ */
 @Service("spuInfoService")
 public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> implements SpuInfoService {
     @Resource
@@ -173,6 +176,37 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
                 }
             });
         }
+    }
+
+    @Override
+    public PageUtils queryPageByCondition(Map<String, Object> params) {
+        QueryWrapper<SpuInfoEntity> queryWrapper = new QueryWrapper<>();
+        // 拿到搜索框输入的检索值
+        String key = (String) params.get("key");
+        if (StringUtils.isNotBlank(key)) {
+            queryWrapper.and((wrapper) -> {
+                wrapper.eq("id", key).or().like("spu_name", key);
+            });
+        }
+        // 拿到分类id和品牌id
+        String brandId = (String) params.get("brandId");
+        String catelogId = (String) params.get("catelogId");
+        if (brandId != null && !"0".equalsIgnoreCase(brandId)) {
+            queryWrapper.eq("brand_id", brandId);
+        }
+        if (catelogId != null && !"0".equalsIgnoreCase(catelogId)) {
+            queryWrapper.eq("catalog_id", catelogId);
+        }
+        // 拿到状态值
+        String status = (String) params.get("status");
+        if (StringUtils.isNotBlank(status)) {
+            queryWrapper.eq("publish_status", status);
+        }
+        IPage<SpuInfoEntity> page = this.page(
+                new Query<SpuInfoEntity>().getPage(params),
+                queryWrapper
+        );
+        return new PageUtils(page);
     }
 
 }
