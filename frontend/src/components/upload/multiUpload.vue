@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-upload
-      action="http://hspliving-10000.oss-cn-beijing.aliyuncs.com"
+      action="http://furniture-living.oss-cn-hangzhou.aliyuncs.com"
       :data="dataObj"
       :list-type="listType"
       :file-list="fileList"

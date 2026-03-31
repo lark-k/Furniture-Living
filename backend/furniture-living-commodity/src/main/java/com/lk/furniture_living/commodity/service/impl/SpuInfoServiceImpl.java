@@ -6,6 +6,7 @@ import com.lk.furniture_living.commodity.entity.vo.Images;
 import com.lk.furniture_living.commodity.entity.vo.Skus;
 import com.lk.furniture_living.commodity.entity.vo.SpuSaveVO;
 import com.lk.furniture_living.commodity.service.*;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -37,6 +38,8 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
     private ProductAttrValueService productAttrValueService;
     @Resource
     private SkuInfoService skuInfoService;
+    @Resource
+    private SkuImagesService skuImagesService;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -117,7 +120,7 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
         // 5、保存sku基本信息
         List<Skus> skus = spuSaveVO.getSkus();
         if (!skus.isEmpty()) {
-            List<SkuInfoEntity> skuInfoEntities = skus.stream().map((sku) -> {
+            skus.forEach((sku) -> {
                 SkuInfoEntity skuInfoEntity = new SkuInfoEntity();
                 skuInfoEntity.setSpuId(spuBaseInfoEntity.getId());
                 skuInfoEntity.setPrice(sku.getPrice());
@@ -138,9 +141,23 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
                     }
                 }
                 skuInfoEntity.setSkuDefaultImg(defaultImg);
-                return skuInfoEntity;
-            }).collect(Collectors.toList());
-            skuInfoService.saveBatch(skuInfoEntities);
+                skuInfoService.save(skuInfoEntity);
+
+                // 6、保存sku图片信息
+                if (imagesList != null && !imagesList.isEmpty()) {
+                    List<SkuImagesEntity> skuImagesEntities = imagesList.stream().map((img) -> {
+                        SkuImagesEntity skuImagesEntity = new SkuImagesEntity();
+                        skuImagesEntity.setSkuId(skuInfoEntity.getSkuId());
+                        skuImagesEntity.setImgSort(0);
+                        skuImagesEntity.setImgUrl(img.getImgUrl());
+                        skuImagesEntity.setDefaultImg(img.getDefaultImg());
+                        return skuImagesEntity;
+                    }).filter((entity) -> {
+                        return StringUtils.isNotBlank(entity.getImgUrl());
+                    }).collect(Collectors.toList());
+                    skuImagesService.saveBatch(skuImagesEntities);
+                }
+            });
         }
     }
 
