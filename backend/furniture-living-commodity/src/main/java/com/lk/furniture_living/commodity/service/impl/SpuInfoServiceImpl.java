@@ -37,6 +37,8 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
     private SkuInfoService skuInfoService;
     @Resource
     private SkuImagesService skuImagesService;
+    @Resource
+    private SkuSaleAttrValueService skuSaleAttrValueService;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -158,7 +160,16 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
                 // 7、保存销售属性
                 List<Attr> attrs = sku.getAttr();
                 if (!attrs.isEmpty()) {
-
+                    List<SkuSaleAttrValueEntity> skuSaleAttrValueEntities = attrs.stream().map((attr -> {
+                        SkuSaleAttrValueEntity skuSaleAttrValueEntity = new SkuSaleAttrValueEntity();
+                        skuSaleAttrValueEntity.setSkuId(skuInfoEntity.getSkuId());
+                        skuSaleAttrValueEntity.setAttrId(attr.getAttrId());
+                        skuSaleAttrValueEntity.setAttrName(attr.getAttrName());
+                        skuSaleAttrValueEntity.setAttrSort(0);
+                        skuSaleAttrValueEntity.setAttrValue(attr.getAttrValue());
+                        return skuSaleAttrValueEntity;
+                    })).collect(Collectors.toList());
+                    skuSaleAttrValueService.saveBatch(skuSaleAttrValueEntities);
                 }
             });
         }
