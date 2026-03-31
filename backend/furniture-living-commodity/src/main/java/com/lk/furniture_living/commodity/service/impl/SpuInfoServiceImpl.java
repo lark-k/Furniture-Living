@@ -1,10 +1,7 @@
 package com.lk.furniture_living.commodity.service.impl;
 
 import com.lk.furniture_living.commodity.entity.*;
-import com.lk.furniture_living.commodity.entity.vo.BaseAttrs;
-import com.lk.furniture_living.commodity.entity.vo.Images;
-import com.lk.furniture_living.commodity.entity.vo.Skus;
-import com.lk.furniture_living.commodity.entity.vo.SpuSaveVO;
+import com.lk.furniture_living.commodity.entity.vo.*;
 import com.lk.furniture_living.commodity.service.*;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -156,6 +153,12 @@ public class SpuInfoServiceImpl extends ServiceImpl<SpuInfoDao, SpuInfoEntity> i
                         return StringUtils.isNotBlank(entity.getImgUrl());
                     }).collect(Collectors.toList());
                     skuImagesService.saveBatch(skuImagesEntities);
+                }
+
+                // 7、保存销售属性
+                List<Attr> attrs = sku.getAttr();
+                if (!attrs.isEmpty()) {
+
                 }
             });
         }
