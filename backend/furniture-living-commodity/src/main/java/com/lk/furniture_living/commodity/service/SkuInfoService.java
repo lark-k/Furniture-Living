@@ -19,8 +19,18 @@ public interface SkuInfoService extends IService<SkuInfoEntity> {
 
     /**
      * 条件分页检索
+     *
      * @param params 查询条件
      */
     PageUtils queryPageByCondition(Map<String, Object> params);
+
+    /**
+     * 家居生活首页前端分页查询
+     *
+     * @param params 查询参数
+     */
+    PageUtils queryPageSearchByCondition(Map<String, Object> params);
+
+
 }
 
