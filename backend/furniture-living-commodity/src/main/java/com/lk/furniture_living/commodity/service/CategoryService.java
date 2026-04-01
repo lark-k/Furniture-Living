@@ -3,6 +3,7 @@ package com.lk.furniture_living.commodity.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.lk.common.utils.PageUtils;
 import com.lk.furniture_living.commodity.entity.CategoryEntity;
+import com.lk.furniture_living.commodity.entity.vo.Catalog2VO;
 
 import java.util.List;
 import java.util.Map;
@@ -38,5 +39,18 @@ public interface CategoryService extends IService<CategoryEntity> {
      * 获取所有的一级分类
      */
     List<CategoryEntity> getLevel1Categories();
+
+    /**
+     * 根据parentId获取分类信息
+     * @param parentId  父id
+     * @param categories    所有的分类数据
+     */
+    List<CategoryEntity> getCategoriesByParentId(Long parentId,List<CategoryEntity> categories);
+
+    /**
+     * 获取2，3级分类的json数据（满足前端要求的特定格式）
+     * 比较难：涉及stream流的list转map，是一种思想！！！
+     */
+    Map<String, List<Catalog2VO>> getCategoryJson();
 }
 

@@ -1,5 +1,6 @@
 package com.lk.furniture_living.commodity.service.impl;
 
+import com.lk.furniture_living.commodity.entity.vo.Catalog2VO;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -70,6 +71,47 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryDao, CategoryEntity
         wrapper.eq("parent_id", 0);
         List<CategoryEntity> oneLevelCategories = this.list(wrapper);
         return oneLevelCategories;
+    }
+
+    @Override
+    public List<CategoryEntity> getCategoriesByParentId(Long parentId, List<CategoryEntity> categories) {
+        return categories.stream().filter(categoryEntity -> categoryEntity.getParentId().equals(parentId)).collect(Collectors.toList());
+    }
+
+    @Override
+    public Map<String, List<Catalog2VO>> getCategoryJson() {
+        // 获取所有的分类信息
+        List<CategoryEntity> allCategories = list();
+        // 获取1级分类
+        List<CategoryEntity> category1Level = getCategoriesByParentId(0L, allCategories);
+        // 遍历1级分类后收集为map
+        Map<String, List<Catalog2VO>> categoryJsonMap = category1Level.stream().collect(Collectors.toMap(
+                k -> k.getId().toString(),
+                (v) -> {
+                    // 获取2级分类
+                    List<CategoryEntity> category2Level = getCategoriesByParentId(v.getId(), allCategories);
+                    List<Catalog2VO> catalog2VOS = category2Level.stream().map((l2) -> {
+                        Catalog2VO catalog2VO = new Catalog2VO();
+                        catalog2VO.setCatalog1Id(v.getId());
+                        catalog2VO.setCatalog3List(null);
+                        catalog2VO.setId(l2.getId());
+                        catalog2VO.setName(l2.getName());
+                        // 获取3级分类
+                        List<CategoryEntity> category3Level = getCategoriesByParentId(l2.getId(), allCategories);
+                        List<Catalog2VO.catalog3VO> catalog3VOS = category3Level.stream().map((l3) -> {
+                            Catalog2VO.catalog3VO catalog3VO = new Catalog2VO.catalog3VO();
+                            catalog3VO.setCatalog2Id(l2.getId());
+                            catalog3VO.setId(l3.getId());
+                            catalog3VO.setName(l3.getName());
+                            return catalog3VO;
+                        }).collect(Collectors.toList());
+                        catalog2VO.setCatalog3List(catalog3VOS);
+                        return catalog2VO;
+                    }).collect(Collectors.toList());
+                    return catalog2VOS;
+                }
+        ));
+        return categoryJsonMap;
     }
 
     /**
